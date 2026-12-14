@@ -1,32 +1,51 @@
-# React + TypeScript + Vite
+# Restaurante São Gregório
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Pequeno site com três páginas sobre o Restaurante São Gregório, em Braga, desenvolvido com
+Git para o controlo de versões e publicado com o GitHub.
 
-Currently, two official plugins are available:
+**Site publicado:** https://bragaipca27.github.io/restaurante-sao-gregorio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> Projeto académico. Este não é o site oficial do restaurante. A informação (morada, telefone,
+> horário e pratos) foi recolhida da página pública do restaurante no Tripadvisor em dezembro
+> de 2026.
 
-## React Compiler
+## Páginas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Página | Ficheiro | Conteúdo |
+| --- | --- | --- |
+| Início | `index.html` | Apresentação, destaques e estado aberto/fechado em tempo real |
+| Ementa | `ementa.html` | Pratos da casa, pratos por encomenda e sobremesa |
+| Contactos | `contactos.html` | Morada, telefone, mapa e horário semanal |
 
-## Expanding the Oxlint configuration
+## Tecnologias
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- [React](https://react.dev) com TypeScript
+- [Vite](https://vite.dev), configurado com uma entrada por página
+- [Astryx](https://astryx.atmeta.com), sistema de design com os componentes da interface
+- GitHub Actions e GitHub Pages para a publicação
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Estrutura
+
+```
+index.html, ementa.html, contactos.html   uma página HTML por página do site
+src/dados.ts                              informação do restaurante e horário
+src/componentes/Pagina.tsx                cabeçalho, navegação e rodapé comuns
+src/componentes/EstadoAgora.tsx           indicação de aberto/fechado
+src/paginas/                              conteúdo de cada página
+.github/workflows/publicar.yml            publicação no GitHub Pages
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Executar localmente
+
+Requer Node.js 22 ou superior.
+
+```bash
+npm install
+npm run dev      # servidor de desenvolvimento em http://localhost:5173
+npm run build    # gera o site final na pasta dist
+```
+
+## Publicação
+
+Cada `git push` para o ramo `main` executa o workflow `publicar.yml`, que constrói o site e o
+publica no GitHub Pages.

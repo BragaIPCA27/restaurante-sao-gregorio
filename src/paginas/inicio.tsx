@@ -8,23 +8,13 @@ import { Grid } from '@astryxdesign/core/Grid'
 import { Divider } from '@astryxdesign/core/Divider'
 import { Pagina } from '../componentes/Pagina'
 import { montar } from '../componentes/montar'
-import { horarioDeHoje, restaurante } from '../dados'
+import { EstadoAgora } from '../componentes/EstadoAgora'
+import { restaurante } from '../dados'
 
 const destaques = [
-  {
-    titulo: 'Cozinha do Minho',
-    texto:
-      'Comida caseira e pratos da tradição minhota, como o bacalhau à Braga, as espetadas e o naco de carne.',
-  },
-  {
-    titulo: 'Cabrito e leitão por encomenda',
-    texto: 'Para uma ocasião especial, o cabrito e o leitão preparam-se por encomenda. Basta ligar antes.',
-  },
-  {
-    titulo: 'Grupos e festas',
-    texto:
-      'A sala do restaurante recebe jantares de amigos, almoços de família e festas com muita gente.',
-  },
+  { titulo: 'Cozinha do Minho', texto: 'Bacalhau à Braga, espetadas e naco de carne, feitos em casa.' },
+  { titulo: 'Cabrito e leitão por encomenda', texto: 'Encomende com antecedência, por telefone.' },
+  { titulo: 'Grupos e festas', texto: 'Jantares de amigos, almoços de família e festas.' },
 ]
 
 montar(
@@ -35,11 +25,10 @@ montar(
           Comida caseira minhota, na Avenida de São Gregório
         </Heading>
         <Text type="large" as="p" color="secondary" textWrap="pretty">
-          À entrada há um café. Depois da porta fica a sala do restaurante, onde se serve
-          pequeno-almoço, almoço e jantar, com pratos da cozinha tradicional do Minho e preços
-          acessíveis.
+          Um café à entrada e, depois da porta, a sala do restaurante. Pequeno-almoço, almoço e
+          jantar, com cozinha tradicional do Minho.
         </Text>
-        <Text as="p">{horarioDeHoje()}</Text>
+        <EstadoAgora />
         <HStack gap={2} wrap="wrap">
           <Button label="Ver a ementa" variant="primary" size="lg" href="./ementa.html" />
           <Button label={`Ligar ${restaurante.telefone}`} size="lg" href={restaurante.telefoneLink} />

@@ -8,6 +8,7 @@ import { Grid } from '@astryxdesign/core/Grid'
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
 import { Pagina } from '../componentes/Pagina'
 import { montar } from '../componentes/montar'
+import { EstadoAgora } from '../componentes/EstadoAgora'
 import { horario, restaurante } from '../dados'
 
 const hoje = new Date().getDay()
@@ -51,6 +52,7 @@ montar(
 
         <VStack gap={3}>
           <Heading level={2}>Horário</Heading>
+          <EstadoAgora />
           <MetadataList>
             {semana.map((d) => {
               const eHoje = horario.indexOf(d) === hoje

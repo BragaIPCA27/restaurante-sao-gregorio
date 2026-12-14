@@ -19,11 +19,31 @@ export const horario: { dia: string; abre?: string; fecha?: string }[] = [
   { dia: 'Sábado', abre: '9:00', fecha: '22:30' },
 ]
 
-// Frase curta sobre o horário de hoje, a partir da hora local de quem visita.
-export function horarioDeHoje(agora = new Date()): string {
-  const hoje = horario[agora.getDay()]
-  if (!hoje.abre || !hoje.fecha) return 'Hoje, quarta-feira, está encerrado.'
-  return `Hoje está aberto das ${hoje.abre} às ${hoje.fecha}.`
+function minutos(hora: string): number {
+  const [h, m] = hora.split(':').map(Number)
+  return h * 60 + m
+}
+
+// Diz se o restaurante está aberto neste momento e quando abre ou fecha.
+export function estadoAgora(agora = new Date()): { aberto: boolean; texto: string } {
+  const dia = agora.getDay()
+  const atual = agora.getHours() * 60 + agora.getMinutes()
+  const hoje = horario[dia]
+
+  if (hoje.abre && hoje.fecha) {
+    if (atual < minutos(hoje.abre)) return { aberto: false, texto: `Fechado · abre hoje às ${hoje.abre}` }
+    if (atual < minutos(hoje.fecha)) return { aberto: true, texto: `Aberto agora · fecha às ${hoje.fecha}` }
+  }
+
+  // Procura o próximo dia com horário de abertura.
+  for (let i = 1; i <= 7; i++) {
+    const proximo = horario[(dia + i) % 7]
+    if (proximo.abre) {
+      const quando = i === 1 ? 'amanhã' : proximo.dia.toLowerCase()
+      return { aberto: false, texto: `Fechado · abre ${quando} às ${proximo.abre}` }
+    }
+  }
+  return { aberto: false, texto: 'Fechado' }
 }
 
 export type PaginaId = 'inicio' | 'ementa' | 'contactos'
